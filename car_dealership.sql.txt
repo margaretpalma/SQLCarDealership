@@ -1,0 +1,60 @@
+drop database if exists cardealership;
+create database cardealership;
+use cardealership; 
+
+-- tables
+create table dealership
+(dealershipID INT auto_increment primary key,
+name varchar(50),
+address varchar(50),
+phone varchar(12));
+
+
+create table vehicles
+(vin varchar(17) primary key,
+vehicleYear INT,
+vehicleMake varchar(20),
+vehicleModel varchar(30),
+vehicleType varchar(30),
+vehicleColor varchar(20),
+odometer INT, 
+price DECIMAL(10, 2),
+sold BOOLEAN default false);
+
+create table inventory
+(dealershipID INT, 
+vin varchar(17),
+primary key (dealershipID, vin),
+foreign key (dealershipID) references dealership(dealershipID),
+foreign key (vin) references vehicles(vin));
+
+create table salesContracts
+(id INT auto_increment primary key,
+vin varchar(17),
+buyerName varchar(30),
+salesDate DATE, 
+salesPrice DECIMAL(10,2),
+foreign key (vin) references vehicles(vin)); 
+
+-- insert into 
+insert into dealership(name, address, phone)
+values ('V8 Motors', '155 Speedy Rd', '2351254545'),
+	   ('Palm Auto', '758 Sunset Ave', '2559851243'),
+       ('Blue Ridge', '520 Mountain Rd', '5321257845');
+       
+insert into vehicles 
+(vin, vehicleYear, vehicleMake, vehicleModel, vehicleType, vehicleColor, odometer, price, sold)
+VALUES
+('1HGCM82633A901234', 2020, 'Honda', 'Civic', 'Sedan', 'Silver', 14220, 18999.99, false),
+('2T1BURHE0HC123987', 2021, 'Toyota', 'Corolla', 'Sedan', 'Blue', 5220, 20500.50, false),
+('1FA6P8TH5K5156789', 2019, 'Ford', 'Mustang', 'Coupe', 'Red', 19980, 27999.99, true),
+('3N1AB7AP7KY281234', 2022, 'Nissan', 'Sentra', 'Sedan', 'White', 3100, 21500.00, false);
+
+
+insert into inventory (dealershipID, vin)
+VALUES
+(2, '5YJ3E1EA7JF012345'), (2, 'WAUFFAFL6DN002938'),
+(3, '3VW2B7AJ5HM456789'), (3, '1G1BE5SM9H7234581'),
+(3, '1C4PJMCB7FD192837'), (3, 'SALVP2BG0EH112233');
+
+
